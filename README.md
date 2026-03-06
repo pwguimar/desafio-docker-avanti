@@ -84,20 +84,5 @@ Para a avaliação do desafio, foram fornecidas as seguintes evidências:
 
 ---
 
-**Próximos Passos (Objetivos e Completos):**
-
-1.  **Crie o arquivo `README.md`:**
-    *   Navegue até a pasta raiz do seu projeto: `cd ~/desafio-docker-avanti`
-    *   Crie um novo arquivo chamado `README.md` (ex: `code README.md`).
-    *   **Copie e cole o conteúdo do `README.md` fornecido acima** neste novo arquivo.
-    *   Salve o arquivo.
-
-2.  **Continue com os passos de entrega:**
-    *   Suba a aplicação com `sudo docker compose up -d` (se ainda não o fez após o `prune`).
-    *   Tire a captura de tela da página funcionando.
-    *   Envie as alterações para o seu repositório GitHub (incluindo o novo `README.md`).
-    *   Forneça o link do GitHub e a captura de tela ao professor.
-
----
 
 
