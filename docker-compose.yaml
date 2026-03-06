@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  site:
+    image: devdsbr/gerador_saudacoes:1.0
+    ports:
+      - "80:80"
+    depends_on:
+      - ms-pessoas-aleatorias
+      - ms-saudacoes-aleatorias
+    networks:
+      - backend
+
+  ms-pessoas-aleatorias:
+    image: devdsbr/ms-pessoas-aleatorias:1.0
+    ports:
+      - "8000:8000"
+    environment:
+      # A URL do banco de dados agora aponta para o arquivo dentro do volume
+      DATABASE_URL: sqlite:///./data/pessoas.db
+    volumes: # Monta o volume de dados do DB aqui
+      - db_data:/app/data
+    depends_on:
+      - db
+    networks:
+      - backend
+
+  ms-saudacoes-aleatorias:
+    image: devdsbr/ms-saudacoes-aleatorias:1.0
+    ports:
+      - "8080:8080"
+    environment:
+      # A URL do banco de dados agora aponta para o arquivo dentro do volume
+      DATABASE_URL: sqlite:///./data/saudacoes.db
+    volumes: # Monta o volume de dados do DB aqui
+      - db_data:/app/data
+    depends_on:
+      - db
+    networks:
+      - backend
+
+  db: # Este serviço agora serve apenas para criar o volume e garantir que ele exista
+    image: alpine # Usamos a imagem alpine básica que tem 'tail'
+    command: "tail -f /dev/null" # Mantém o contêiner rodando indefinidamente
+    volumes:
+      - db_data:/app/data # Mapeia o volume para um diretório que os microsserviços usarão
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  db_data:
